@@ -115,6 +115,8 @@
   .card:hover .cover .shots { transform:translateY(-14px); }
   .card .cover .shots img { width:30%; max-width:100px; border-radius:12px; box-shadow:0 8px 20px rgba(0,0,0,.18); background:var(--surface); }
   .card .cover .shots img:nth-child(2) { margin-top:-8px; }
+  .card .cover.wide img { width:100%; height:100%; object-fit:cover; object-position:top; transition:transform .5s; display:block; }
+  .card:hover .cover.wide img { transform:scale(1.04); }
   .card .cover.gen { display:grid; place-items:center; }
   .card .cover.gen .glyph { font-family:"JetBrains Mono",monospace; font-size:.82rem; color:var(--accent); background:var(--surface); padding:10px 14px; border-radius:10px; border:1px solid var(--line); line-height:1.5; box-shadow:var(--shadow); }
   .card .body { padding:18px 20px 20px; display:flex; flex-direction:column; gap:8px; flex:1; }
@@ -375,7 +377,7 @@
             <li><b>Hardware-connected apps:</b> DC3 for Engcon, a companion app for a next-generation proportional control system on heavy machinery, with personal operator settings and remote support on iOS and Android; and PowerLink for Atlas Copco, a connectivity platform for portable equipment with QR/serial-number scanning, lifecycle tracking, service history and direct control of compressors and generators.</li>
             <li><b>Rewrites:</b> rebuilt legacy apps from the ground up with React Native/Expo, Flutter and Kotlin Multiplatform, backed by .NET and PostgreSQL, including Progress v2 and the Qt-to-KMP rewrite of Dalvvadis.</li>
             <li><b>AI:</b> built internal AI infrastructure and AI-powered product features, and delivered production AI agents for clients, including an LLM-based tender analysis platform for a Finnish client that scores public tenders and gives Bid/No-Bid recommendations.</li>
-            <li><b>Delivery:</b> worked daily in Azure DevOps (Boards, Repos, Pipelines), and built the pipelines that ship Android and iOS staging builds to Play internal testing and TestFlight automatically, replacing a manual release of about an hour each.</li>
+            <li><b>Delivery:</b> worked daily in Azure DevOps (Boards, Repos, Pipelines), and built the pipelines that ship Android and iOS staging builds to Play internal testing and TestFlight automatically whenever a feature is approved and merged, replacing manual releases.</li>
           </ul>
           <div class="xp-projects"><span class="xp-label">Projects</span>
             <button data-open="dc3">engcon DC3</button><button data-open="powerlink">PowerLink</button><button data-open="dalvvadis">Dalvvadis</button><button data-open="progress">Progress v2</button><button data-open="progress1">Progress</button><button data-open="vocalise">Vocalise</button><button data-open="harlitt">härlitt</button><button data-open="mittkak">Mitt Käk</button><button data-open="kaffe">Kaffeappen</button><button data-open="belly">Belly Balance</button><button data-open="activemove">Active Move</button><button data-open="hilma">Hilma Tender Analysis</button><button data-open="pipelines">Release pipelines</button>
@@ -589,7 +591,8 @@ const PROJECTS = [
     ],
     tags:["Flutter","React Native","In-app purchases"],
     role:"Built the first version from scratch in Flutter, including payments through Google Play and Apple in-app purchases. Later took part in building Vocalise v2 in React Native.",
-    appStore:"https://apps.apple.com/app/id6468425084", playStore:"https://play.google.com/store/apps/details?id=app.vocalise.mobile"
+    appStore:"https://apps.apple.com/app/id6468425084", playStore:"https://play.google.com/store/apps/details?id=app.vocalise.mobile",
+    extra:[{label:"Website", url:"https://www.vocalise.app/en"}]
   },
   {
     id:"progress", name:"Progress v2", client:"Edukatus Alliance AB", cats:["rn","ios","android"],
@@ -690,6 +693,18 @@ const PROJECTS = [
     appStore:null, playStore:null
   },
   {
+    id:"vocaliseweb", name:"vocalise.app", client:"EVONS Creative Voice Solutions · Website", cats:["web"],
+    live:true,
+    blurb:"Marketing website for the Vocalise singing app, in English and Swedish: features, pricing with a free trial, FAQ, an expert-interview blog, and links to the App Store, Google Play and the web app.",
+    icon: "https://cdn.prod.website-files.com/692035160100a17a13b9a0d9/693015f7207ef5f1bd5f98bf_Webclip.png",
+    wide: "https://cdn.prod.website-files.com/692035160100a17a13b9a0d9/69301577a136f792e0d0b01e_Social%20cover.png",
+    shots:[],
+    tags:["Webflow","English / Swedish","SEO","Google Tag Manager"],
+    role:"Worked on the Vocalise website alongside the mobile apps, so the site, the app stores and the web app work together as one product.",
+    appStore:null, playStore:null,
+    extra:[{label:"Visit website", url:"https://www.vocalise.app/en"}]
+  },
+  {
     id:"honda", name:"dealerhondabali.id", client:"Honda car dealer · Bali", cats:["web"],
     live:true,
     blurb:"Sales and lead-generation website for a Honda car dealer in Bali.",
@@ -728,7 +743,7 @@ const PROJECTS = [
     blurb:"Azure DevOps pipelines that ship Android and iOS staging builds automatically when a feature is merged.",
     icon:null, shots:[], glyph:"merge → build → TestFlight\n             → Play internal",
     tags:["Azure Pipelines","TestFlight","Play Console"],
-    role:"Staging releases used to be manual: about an hour each, done by a dedicated person. I built pipelines that ship to TestFlight and Play internal testing whenever a feature is approved and merged to dev.",
+    role:"Staging releases used to be done by hand by a dedicated person. I built pipelines that ship to TestFlight and Play internal testing whenever a feature is approved and merged to dev.",
     appStore:null, playStore:null
   }
 ];
@@ -738,7 +753,7 @@ const FILTERS = [
 const SKILLS = [
   { k:"Native mobile", d:"My main focus. Kotlin and Java on Android, Swift, SwiftUI and Objective-C on iOS.", t:["Kotlin","Java","Swift","SwiftUI","Objective-C","Bluetooth LE","Android Studio profiler"], p:["dc3","harlitt","mittkak"] },
   { k:"Cross-platform", d:"Flutter since 2019, Kotlin Multiplatform, and React Native with Expo.", t:["Flutter","Bloc","Kotlin Multiplatform","React Native","Redux","Expo"], p:["belly","vocalise","kaffe","powerlink","dalvvadis","progress","activemove"] },
-  { k:"Web", d:"React and Next.js with TypeScript, with analytics set up from day one.", t:["React","Next.js","TypeScript","Payload CMS","Vercel","Firebase Analytics","Mixpanel"], p:["honda","tarot","kelir"] },
+  { k:"Web", d:"React and Next.js with TypeScript, with analytics set up from day one.", t:["React","Next.js","TypeScript","Payload CMS","Vercel","Firebase Analytics","Mixpanel"], p:["vocaliseweb","honda","tarot","kelir"] },
   { k:"Backend & data", d:"APIs and databases behind the apps: .NET and Entity Framework with PostgreSQL on most client projects, plus Supabase and Node.js on newer ones.", t:[".NET / C#","Minimal APIs","Entity Framework","PostgreSQL","SQL Server","Supabase","RLS","Edge functions","Node.js","Firebase","GCP"], p:["vocalise","progress","progress1","dc3","powerlink","mittkak","harlitt","activemove","tarot","hilma","honda"] },
   { k:"AI", d:"LLM integrations with a custom prompt per feature, and RAG over document collections.", t:["LLM APIs","Prompt design","RAG","Claude Code"], p:["hilma","tarot","kelir"] },
   { k:"Payments", d:"Store billing and web payments.", t:["Apple IAP","Google Play Billing","Stripe"], p:["vocalise","tarot"] },
@@ -819,7 +834,9 @@ FILTERS.forEach(([key, label]) => {
 PROJECTS.forEach(p => {
   const card = document.createElement("article");
   card.className = "card reveal"; card.dataset.cats = p.cats.join(" ");
-  const cover = p.shots.length
+  const cover = p.wide
+    ? `<div class="cover wide"><img src="${p.wide}" alt="${esc(p.name)} preview" loading="lazy" onerror="this.parentElement.classList.add('gen')"></div>`
+    : p.shots.length
     ? `<div class="cover"><div class="shots">${p.shots.slice(0,3).map(s => `<img src="${s}" alt="" loading="lazy" onerror="this.remove()">`).join("")}</div></div>`
     : `<div class="cover gen"><pre class="glyph">${esc(p.glyph || p.name)}</pre></div>`;
   card.innerHTML = `
@@ -855,10 +872,11 @@ function openModal(id) {
     p.playStore && `<a class="store" href="${p.playStore}" target="_blank" rel="noopener">${playSVG}Google Play</a>`,
     ...(p.extra || []).map(x => `<a class="store" href="${x.url}" target="_blank" rel="noopener">↗ ${esc(x.label)}</a>`)
   ].filter(Boolean).join("");
-  const gallery = p.shots.length ? `
+  const gShots = p.wide ? [p.wide, ...p.shots] : p.shots;
+  const gallery = gShots.length ? `
     <div class="gallery">
-      <div class="g-track" id="gTrack">${p.shots.map((s,i) => `<img src="${s}" alt="${esc(p.name)} screenshot ${i+1}" onerror="shotFailed(this)">`).join("")}</div>
-      ${p.shots.length > 2 ? '<button class="g-nav prev" aria-label="Previous">‹</button><button class="g-nav next" aria-label="Next">›</button>' : ""}
+      <div class="g-track" id="gTrack">${gShots.map((s,i) => `<img src="${s}" alt="${esc(p.name)} screenshot ${i+1}" onerror="shotFailed(this)">`).join("")}</div>
+      ${gShots.length > 2 ? '<button class="g-nav prev" aria-label="Previous">‹</button><button class="g-nav next" aria-label="Next">›</button>' : ""}
     </div>` : "";
   const story = p.story ? `
     <h4>Problem</h4><p>${esc(p.story.problem)}</p>
