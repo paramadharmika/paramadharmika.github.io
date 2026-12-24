@@ -723,12 +723,16 @@ const PROJECTS = [
     appStore:null, playStore:null
   },
   {
-    id:"tarot", name:"Tarot Story", client:"Client project", cats:["ai","web"],
-    blurb:"App with four AI features (Reading, Numerology, Hagal and Result), each driven by its own custom prompt.",
-    icon:null, shots:[], glyph:"prompt → LLM → reading\n// 4 AI features",
-    tags:["LLM","Supabase","Stripe","Playwright"],
-    role:"Set up separate dev, staging and production Supabase projects with RLS and edge functions, integrated Stripe payments, and built Playwright screenshot tests that a coding agent checks against the Figma design.",
-    appStore:null, playStore:null
+    id:"tarot", name:"Tarot Story", client:"Client project · tarotstory.com", cats:["ai","web"],
+    live:true,
+    blurb:"Tarot reading web app: you bring a question, and four AI features (Reading, Numerology, Hagal and Result) build a connected reading in layers. The first reading is free, with paid access through Stripe.",
+    icon:"https://www.tarotstory.com/brand/sparkle-mark.png",
+    wide:"https://www.tarotstory.com/landscape/layers-independent-spectral/desktop/poster.webp",
+    shots:[],
+    tags:["Next.js","LLM","Stripe","React","TypeScript","Supabase","Playwright"],
+    role:"Built the web app in Next.js, React and TypeScript: four AI features, each with its own custom prompt; login with email and password plus Google and Apple sign-in; and paid access granted after payment through Stripe. Set up separate dev, staging and production Supabase projects with RLS and edge functions, and built Playwright screenshot tests that a coding agent checks against the Figma design.",
+    appStore:null, playStore:null,
+    extra:[{label:"Visit website", url:"https://www.tarotstory.com"}]
   },
   {
     id:"kelir", name:"Kelir.ai", client:"Own project", cats:["ai","web"],
