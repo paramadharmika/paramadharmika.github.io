@@ -17,14 +17,23 @@
     --line:#e7e2d9; --accent:#0f766e; --accent-ink:#ffffff; --accent-soft:#e3f1ef; --warm:#c2581c;
     --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);
     --radius:16px; --max:1120px;
+    --glass-bg:rgba(255,255,255,.5); --glass-brd:rgba(255,255,255,.85);
+    --glass-shadow:inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(0,0,0,.04), 0 6px 22px rgba(28,27,25,.08);
+    --glass-hi:rgba(255,255,255,.75);
   }
   [data-theme="dark"] {
+    --glass-bg:rgba(255,255,255,.06); --glass-brd:rgba(255,255,255,.16);
+    --glass-shadow:inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(0,0,0,.25), 0 8px 26px rgba(0,0,0,.35);
+    --glass-hi:rgba(255,255,255,.28);
     --bg:#121412; --surface:#1b1e1b; --surface-2:#232723; --ink:#eeebe4; --muted:#a8a397;
     --line:#2e322d; --accent:#5ec4b6; --accent-ink:#0d1f1d; --accent-soft:#1c3330; --warm:#f0955a;
     --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
   }
   @media (prefers-color-scheme: dark) {
     [data-theme="auto"] {
+      --glass-bg:rgba(255,255,255,.06); --glass-brd:rgba(255,255,255,.16);
+    --glass-shadow:inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(0,0,0,.25), 0 8px 26px rgba(0,0,0,.35);
+    --glass-hi:rgba(255,255,255,.28);
       --bg:#121412; --surface:#1b1e1b; --surface-2:#232723; --ink:#eeebe4; --muted:#a8a397;
       --line:#2e322d; --accent:#5ec4b6; --accent-ink:#0d1f1d; --accent-soft:#1c3330; --warm:#f0955a;
       --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
@@ -41,20 +50,26 @@
 
   /* progress + nav */
   #progress { position:fixed; top:0; left:0; height:3px; width:0; background:var(--accent); z-index:50; }
-  nav { position:sticky; top:0; z-index:20; background:color-mix(in srgb,var(--bg) 85%,transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
-  nav .wrap { display:flex; align-items:center; justify-content:space-between; height:62px; gap:16px; }
+  nav { position:sticky; top:10px; z-index:20; width:calc(100% - 24px); max-width:calc(var(--max) - 8px); margin:10px auto 0; border-radius:999px; background:var(--glass-bg); -webkit-backdrop-filter:blur(18px) saturate(180%); backdrop-filter:blur(18px) saturate(180%); border:1px solid var(--glass-brd); box-shadow:var(--glass-shadow); }
+  nav .wrap { display:flex; align-items:center; justify-content:space-between; height:56px; gap:16px; padding:0 8px 0 22px; }
   .brand { font-family:Fraunces,Georgia,serif; font-weight:650; font-size:1.15rem; color:var(--ink); }
   .brand:hover { text-decoration:none; }
   nav ul { display:flex; gap:4px; list-style:none; font-size:.92rem; }
   nav ul a { color:var(--muted); padding:6px 12px; border-radius:999px; transition:all .2s; }
-  nav ul a:hover, nav ul a.active { color:var(--ink); background:var(--surface-2); text-decoration:none; }
+  nav ul a:hover, nav ul a.active { color:var(--ink); background:var(--glass-hi); box-shadow:inset 0 1px 0 rgba(255,255,255,.5); text-decoration:none; }
   .theme-btn { width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:var(--surface); display:grid; place-items:center; font-size:1rem; }
   @media (max-width:720px){ nav ul { display:none; } }
 
   /* hero */
-  header.hero { padding:72px 0 56px; }
+  header.hero { position:relative; padding:64px 0 56px; overflow:hidden; margin-top:-66px; padding-top:130px; }
+  header.hero > .wrap { position:relative; z-index:1; }
+  .orb { position:absolute; border-radius:50%; filter:blur(70px); opacity:.42; pointer-events:none; z-index:0; animation:drift 22s ease-in-out infinite alternate; }
+  .orb.o1 { width:460px; height:460px; background:var(--accent); top:-120px; right:6%; }
+  .orb.o2 { width:380px; height:380px; background:var(--warm); top:240px; right:30%; opacity:.26; animation-duration:28s; }
+  .orb.o3 { width:320px; height:320px; background:#7c6cf2; top:40px; left:-120px; opacity:.2; animation-duration:34s; }
+  @keyframes drift { 0% { transform:translate(0,0) scale(1); } 50% { transform:translate(-40px,30px) scale(1.08); } 100% { transform:translate(30px,-20px) scale(.95); } }
   .hero-grid { display:grid; grid-template-columns:1.25fr .75fr; gap:48px; align-items:center; }
-  @media (max-width:880px){ .hero-grid { grid-template-columns:1fr; } .phone { width:210px; } }
+  @media (max-width:880px){ .hero-grid { grid-template-columns:1fr; } .phone-stage { width:210px; } }
   .eyebrow { font-family:"JetBrains Mono",monospace; font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; color:var(--warm); display:flex; align-items:center; gap:8px; }
   .eyebrow .dot { width:8px; height:8px; border-radius:50%; background:#22c55e; box-shadow:0 0 0 0 rgba(34,197,94,.6); animation:pulse 2s infinite; }
   @keyframes pulse { 70% { box-shadow:0 0 0 10px rgba(34,197,94,0); } 100% { box-shadow:0 0 0 0 rgba(34,197,94,0); } }
@@ -64,17 +79,33 @@
   .lede { font-size:1.1rem; color:var(--muted); max-width:620px; }
   .cta { display:flex; flex-wrap:wrap; gap:10px; margin-top:28px; }
   .btn { display:inline-flex; align-items:center; gap:8px; padding:11px 20px; border-radius:999px; font-weight:600; font-size:.94rem; border:1px solid var(--line); color:var(--ink); background:var(--surface); transition:transform .15s, box-shadow .15s; }
-  .btn.primary { background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+  .btn, .chip, .theme-btn, .dn, .xp-projects button { position:relative; overflow:hidden; background:var(--glass-bg); -webkit-backdrop-filter:blur(16px) saturate(170%); backdrop-filter:blur(16px) saturate(170%); border:1px solid var(--glass-brd); box-shadow:var(--glass-shadow); }
+  .btn::after, .chip::after, .theme-btn::after, .dn::after, .xp-projects button::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; background:radial-gradient(90px circle at var(--mx,50%) var(--my,-20%), var(--glass-hi), transparent 70%); opacity:0; transition:opacity .3s; }
+  .btn:hover::after, .chip:hover::after, .theme-btn:hover::after, .dn:hover::after, .xp-projects button:hover::after { opacity:1; }
+  .btn:active, .chip:active, .theme-btn:active, .dn:active { transform:scale(.96); }
+  .btn.primary { background:color-mix(in srgb, var(--accent) 84%, transparent); border-color:color-mix(in srgb, #fff 35%, var(--accent)); color:var(--accent-ink); }
   .btn:hover { text-decoration:none; transform:translateY(-2px); box-shadow:var(--shadow); }
   .btn svg { width:16px; height:16px; }
 
   /* phone */
   .phone-wrap { display:flex; flex-direction:column; align-items:center; gap:14px; }
-  .phone { position:relative; width:250px; aspect-ratio:9/18.5; border-radius:40px; background:#0d0d0d; padding:11px; box-shadow:0 30px 60px -20px rgba(0,0,0,.45), inset 0 0 0 2px #2a2a2a; cursor:pointer; transition:transform .4s; }
-  .phone:hover { transform:translateY(-6px) rotate(-1deg); }
-  .phone::before { content:""; position:absolute; top:18px; left:50%; transform:translateX(-50%); width:80px; height:22px; border-radius:12px; background:#0d0d0d; z-index:3; }
+  .phone-stage { position:relative; width:250px; aspect-ratio:9/18.5; perspective:1100px; margin-bottom:18px; }
+  .phone3d { position:absolute; inset:0; transform-style:preserve-3d; cursor:grab; will-change:transform; touch-action:pan-y; outline:none; }
+  .phone3d.dragging { cursor:grabbing; }
+  .ph-layers { position:absolute; inset:0; transform-style:preserve-3d; }
+  .ph-layers span { position:absolute; inset:0; border-radius:40px; background:#2c2f2e; }
+  .ph-layers span:nth-child(odd) { background:#3a3e3c; }
+  .ph-front { position:absolute; inset:0; border-radius:40px; background:#0d0d0d; padding:11px; box-shadow:inset 0 0 0 2px #2a2a2a; backface-visibility:hidden; transform:translateZ(1px); overflow:hidden; }
+  .ph-front::before { content:""; position:absolute; top:18px; left:50%; transform:translateX(-50%); width:80px; height:22px; border-radius:12px; background:#0d0d0d; z-index:3; }
+  .ph-front .glare { position:absolute; inset:0; border-radius:40px; pointer-events:none; z-index:4; background:linear-gradient(115deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 38%); background-size:220% 100%; background-position:calc(50% + var(--g, 0) * 60%) 0; opacity:.7; }
+  .ph-back { position:absolute; inset:0; border-radius:40px; background:linear-gradient(150deg,#3b403e,#171a19 70%); transform:translateZ(-17px) rotateY(180deg); backface-visibility:hidden; box-shadow:inset 0 0 0 2px #444a47; }
+  .ph-back .cam { position:absolute; top:16px; left:16px; width:86px; height:86px; border-radius:24px; background:rgba(255,255,255,.06); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); }
+  .ph-back .cam i { position:absolute; width:30px; height:30px; border-radius:50%; background:radial-gradient(circle at 40% 40%, #4a5a66 0 18%, #0b0d0e 22% 60%, #2a2e2c 64%); }
+  .ph-back .cam i:nth-child(1) { top:10px; left:10px; } .ph-back .cam i:nth-child(2) { top:46px; left:10px; } .ph-back .cam i:nth-child(3) { top:28px; left:46px; }
+  .ph-back .mark { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); font-family:Fraunces,Georgia,serif; font-size:2.6rem; color:rgba(255,255,255,.28); }
+  .ph-shadow { position:absolute; left:12%; right:12%; bottom:-38px; height:26px; border-radius:50%; background:radial-gradient(closest-side, rgba(0,0,0,.38), transparent); filter:blur(3px); pointer-events:none; }
   .screen { position:relative; width:100%; height:100%; border-radius:30px; overflow:hidden; background:var(--surface-2); }
-  .screen img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; opacity:0; transition:opacity .8s; }
+  .screen img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; opacity:0; transition:opacity .25s; pointer-events:none; -webkit-user-drag:none; user-select:none; }
   .screen img.on { opacity:1; }
   .phone-caption { display:flex; align-items:center; gap:10px; font-size:.88rem; color:var(--muted); min-height:36px; }
   .phone-caption img { width:28px; height:28px; border-radius:8px; }
@@ -98,17 +129,36 @@
   h2 { font-family:Fraunces,Georgia,serif; font-weight:650; font-size:2rem; margin-bottom:8px; }
   .section-intro { color:var(--muted); max-width:660px; margin-bottom:28px; }
 
+  /* app wall */
+  .wall { overflow:hidden; padding-bottom:96px; }
+  .wall .eyebrow { margin-bottom:6px; }
+  .wall-stage { perspective:1400px; margin-top:12px; -webkit-mask-image:linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image:linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+  .wall-plane { display:grid; gap:18px; padding:30px 0; transform-style:preserve-3d; transform:rotateX(var(--wx,24deg)) rotateZ(var(--wz,-7deg)) scale(var(--ws,1.12)); will-change:transform; }
+  .wall-row { display:flex; gap:18px; width:max-content; animation:marquee var(--dur,60s) linear infinite; }
+  .wall-row.rev { animation-direction:reverse; }
+  .wall-stage:hover .wall-row { animation-play-state:paused; }
+  @keyframes marquee { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+  .tile { flex:none; position:relative; height:232px; border-radius:20px; overflow:hidden; cursor:pointer; padding:0; border:1px solid var(--glass-brd); background:var(--surface-2); box-shadow:0 14px 30px -12px rgba(0,0,0,.35); transition:transform .35s cubic-bezier(.3,.7,.2,1), box-shadow .35s; }
+  .tile img { height:100%; width:auto; display:block; pointer-events:none; -webkit-user-drag:none; }
+  .tile:hover, .tile:focus-visible { transform:translateY(-10px) scale(1.05); box-shadow:0 26px 44px -16px rgba(0,0,0,.45); z-index:2; outline:none; }
+  .tile .lbl { position:absolute; left:8px; right:8px; bottom:8px; display:flex; align-items:center; gap:7px; padding:6px 9px; border-radius:12px; font-size:.74rem; font-weight:600; color:#fff; background:rgba(20,20,20,.35); -webkit-backdrop-filter:blur(14px) saturate(170%); backdrop-filter:blur(14px) saturate(170%); border:1px solid rgba(255,255,255,.28); box-shadow:inset 0 1px 0 rgba(255,255,255,.3); opacity:0; transform:translateY(8px); transition:all .3s; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tile .lbl img { width:18px; height:18px; border-radius:5px; flex:none; }
+  .tile:hover .lbl, .tile:focus-visible .lbl { opacity:1; transform:none; }
+  @media (max-width:720px){ .tile { height:176px; border-radius:16px; } .wall-plane { gap:12px; } .wall-row { gap:12px; } }
+  @media (prefers-reduced-motion: reduce){ .wall-stage { overflow-x:auto; } .wall-row { animation:none; } .orb { animation:none; } }
+
   /* filters */
   .filters { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:26px; }
   .chip { border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:7px 15px; font-size:.88rem; font-weight:500; color:var(--muted); transition:all .2s; }
   .chip:hover { color:var(--ink); border-color:var(--muted); }
-  .chip.on { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  .chip.on { background:color-mix(in srgb, var(--ink) 88%, transparent); color:var(--bg); border-color:color-mix(in srgb, #fff 20%, var(--ink)); }
   .chip .n { opacity:.6; margin-left:4px; font-size:.8em; }
 
   /* project grid */
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:18px; }
   .card { position:relative; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; display:flex; flex-direction:column; text-align:left; transition:transform .25s, box-shadow .25s, opacity .3s; }
   .card:hover { transform:translateY(-4px); box-shadow:var(--shadow); }
+  .card.tilting { transition:transform .12s ease-out, box-shadow .25s; }
   .card.hide { display:none; }
   .card .cover { position:relative; height:170px; overflow:hidden; background:var(--surface-2); }
   .card .cover .shots { position:absolute; inset:0; display:flex; gap:10px; padding:18px 18px 0; justify-content:center; align-items:flex-start; transition:transform .5s; }
@@ -289,6 +339,7 @@
 </nav>
 
 <header class="hero" id="top">
+  <span class="orb o1" aria-hidden="true"></span><span class="orb o2" aria-hidden="true"></span><span class="orb o3" aria-hidden="true"></span>
   <div class="wrap">
     <div class="hero-grid">
       <div>
@@ -304,8 +355,13 @@
         </div>
       </div>
       <div class="phone-wrap">
-        <div class="phone" id="phone" role="button" tabindex="0" aria-label="Open the app shown on the phone">
-          <div class="screen" id="screen"></div>
+        <div class="phone-stage" id="phoneStage">
+          <div class="phone3d" id="phone" role="button" tabindex="0" aria-label="Open the app shown on the phone">
+            <div class="ph-layers" id="phLayers" aria-hidden="true"></div>
+            <div class="ph-back" aria-hidden="true"><span class="cam"><i></i><i></i><i></i></span><span class="mark">E</span></div>
+            <div class="ph-front"><div class="screen" id="screen"></div><span class="glare"></span></div>
+          </div>
+          <div class="ph-shadow" id="phShadow" aria-hidden="true"></div>
         </div>
         <div class="phone-caption" id="phoneCaption"></div>
         <div class="dots" id="phoneDots"></div>
@@ -325,6 +381,17 @@
     </div>
   </div>
 </header>
+
+<section id="wall" class="wall">
+  <div class="wrap">
+    <div class="eyebrow">Shipped &amp; live</div>
+    <h2 class="reveal">Real apps, real screens</h2>
+    <p class="section-intro reveal" id="wallIntro">Screens from apps that are live in the App Store and Google Play. Tap any screen to open the project.</p>
+  </div>
+  <div class="wall-stage" id="wallStage">
+    <div class="wall-plane" id="wallPlane"></div>
+  </div>
+</section>
 
 <section id="work">
   <div class="wrap">
@@ -793,33 +860,163 @@ $("#themeBtn").onclick = () => {
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) loop();
 })();
 
-/* ---------- hero phone ---------- */
+/* ---------- hero phone (3D) ---------- */
 (() => {
   const showcase = PROJECTS.filter(p => p.shots.length).map(p => ({ p, src: p.shots[0] }));
   const screen = $("#screen"), cap = $("#phoneCaption"), dots = $("#phoneDots");
+  const ph = $("#phone"), stage = $("#phoneStage"), shadow = $("#phShadow"), hero = $("header.hero");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let cur = 0, timer;
+
+  // thickness: stacked slices between the front and the back
+  const layers = $("#phLayers");
+  for (let i = 1; i <= 16; i++) { const l = document.createElement("span"); l.style.transform = `translateZ(${-i}px)`; layers.appendChild(l); }
+
   showcase.forEach((s, i) => {
-    const img = new Image(); img.src = s.src; img.alt = s.p.name + " screenshot";
+    const img = new Image(); img.src = s.src; img.alt = s.p.name + " screenshot"; img.draggable = false;
     img.onerror = () => { img.dataset.bad = 1; if ([...screen.children].every(x => x.dataset.bad)) $(".phone-wrap").style.display = "none"; };
     screen.appendChild(img);
     const b = document.createElement("button"); b.setAttribute("aria-label", s.p.name);
-    b.onclick = () => { show(i); restart(); }; dots.appendChild(b);
+    b.onclick = () => { spinTo(i); restart(); }; dots.appendChild(b);
   });
   function show(i) {
     cur = i;
     [...screen.children].forEach((im, j) => im.classList.toggle("on", j === i));
     [...dots.children].forEach((d, j) => d.classList.toggle("on", j === i));
     const p = showcase[i].p;
-    cap.innerHTML = `${p.icon ? `<img src="${p.icon}" alt="" onerror="this.remove()">` : ""}<span><b>${esc(p.name)}</b> · ${esc(p.client)}${p.appStore ? ` · <a href="${p.appStore}" target="_blank" rel="noopener">App Store ↗</a>` : ""}</span>`;
+    cap.innerHTML = `${p.icon ? `<img src="${p.icon}" alt="" onerror="this.remove()">` : ""}<span><b>${esc(p.name)}</b> \u00b7 ${esc(p.client)}${p.appStore ? ` \u00b7 <a href="${p.appStore}" target="_blank" rel="noopener">App Store \u2197</a>` : ""}</span>`;
   }
-  const restart = () => { clearInterval(timer); timer = setInterval(() => show((cur + 1) % showcase.length), 3200); };
+
+  // motion state
+  let rx = 0, ry = 0, tRx = 0, tRy = 0;          // tilt (current / target)
+  let spin = 0, spinStart = 0, spinNext = -1, swapped = true;
+  let dragX = null, dragRy = 0, dragBase = 0, moved = 0, lastPointer = 0;
+  const SPIN_MS = 1100, ease = k => k < .5 ? 4*k*k*k : 1 - Math.pow(-2*k + 2, 3) / 2;
+
+  function spinTo(i) {
+    if (i === cur && swapped) return;
+    if (still) { show(i); return; }
+    spinNext = i; spinStart = performance.now(); swapped = false;
+  }
+
+  hero.addEventListener("pointermove", e => {
+    if (dragX !== null || e.pointerType === "touch") return;
+    const r = stage.getBoundingClientRect();
+    const dx = (e.clientX - (r.left + r.width / 2)) / innerWidth, dy = (e.clientY - (r.top + r.height / 2)) / innerHeight;
+    tRy = Math.max(-35, Math.min(35, dx * 70)); tRx = Math.max(-22, Math.min(22, -dy * 45));
+    lastPointer = performance.now();
+  });
+  hero.addEventListener("pointerleave", () => { tRx = 0; tRy = 0; });
+
+  // drag to rotate freely
+  ph.addEventListener("dragstart", e => e.preventDefault());
+  ph.addEventListener("pointerdown", e => { if (e.button > 0) return; e.preventDefault(); dragX = e.clientX; dragBase = dragRy; moved = 0; ph.classList.add("dragging"); ph.setPointerCapture(e.pointerId); clearInterval(timer); });
+  ph.addEventListener("pointermove", e => { if (dragX === null) return; const d = e.clientX - dragX; moved = Math.max(moved, Math.abs(d)); dragRy = dragBase + d * .6; });
+  const endDrag = () => { if (dragX === null) return; dragX = null; ph.classList.remove("dragging"); restart(); };
+  ph.addEventListener("pointerup", endDrag); ph.addEventListener("pointercancel", endDrag);
+
   const open = () => openModal(showcase[cur].p.id);
-  $("#phone").onclick = open;
-  $("#phone").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } };
-  $("#phone").onmouseenter = () => clearInterval(timer);
-  $("#phone").onmouseleave = restart;
-  if (showcase.length) { show(0); restart(); }
+  ph.addEventListener("click", () => { if (moved < 6) open(); });
+  ph.onkeydown = e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+    if (e.key === "ArrowRight") { spinTo((cur + 1) % showcase.length); restart(); }
+    if (e.key === "ArrowLeft") { spinTo((cur - 1 + showcase.length) % showcase.length); restart(); }
+  };
+  ph.addEventListener("mouseenter", () => clearInterval(timer));
+  ph.addEventListener("mouseleave", () => { if (dragX === null) restart(); });
+
+  function frame(now) {
+    // spin to the next app, clockwise seen from above; swap the screen while the back faces us
+    if (spinNext >= 0) {
+      const k = Math.min(1, (now - spinStart) / SPIN_MS);
+      spin = 360 * ease(k);
+      if (!swapped && k >= .5) { show(spinNext); swapped = true; }
+      if (k >= 1) { spin = 0; spinNext = -1; }
+    }
+    // when the pointer is idle, sway gently
+    const idle = now - lastPointer > 2500 && dragX === null;
+    const swayY = idle ? Math.sin(now / 1700) * 12 : 0, swayX = idle ? Math.cos(now / 2300) * 5 : 0;
+    // scroll-linked turn as the hero leaves the screen
+    const p = Math.max(0, Math.min(1, scrollY / Math.max(1, hero.offsetHeight)));
+    rx += ((tRx + swayX + p * 18) - rx) * .08;
+    ry += ((tRy + swayY + p * 55) - ry) * .08;
+    const floatY = Math.sin(now / 900) * 6 - p * 40;
+    if (dragX === null) dragRy *= .9;   // spring back after a drag
+    const totalY = ry + spin + dragRy;
+    ph.style.transform = `translateY(${floatY}px) rotateX(${rx}deg) rotateY(${totalY}deg) scale(${1 - p * .08})`;
+    ph.style.setProperty("--g", (((totalY % 360) + 540) % 360 - 180) / 90);
+    const face = Math.abs(Math.cos(totalY * Math.PI / 180));
+    shadow.style.transform = `scaleX(${.55 + .45 * face}) translateY(${-floatY * .3}px)`;
+    shadow.style.opacity = .6 + .4 * face;
+    requestAnimationFrame(frame);
+  }
+
+  const restart = () => { clearInterval(timer); timer = setInterval(() => spinTo((cur + 1) % showcase.length), 4200); };
+  if (showcase.length) {
+    show(0); restart();
+    if (still) ph.style.transform = "rotateY(-12deg) rotateX(4deg)"; else requestAnimationFrame(frame);
+  }
 })();
+
+/* ---------- 3D tilt on project cards ---------- */
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.addEventListener("pointermove", e => {
+    if (e.pointerType === "touch") return;
+    const c = e.target.closest && e.target.closest(".card"); 
+    document.querySelectorAll(".card.tilting").forEach(x => { if (x !== c) { x.classList.remove("tilting"); x.style.transform = ""; } });
+    if (!c) return;
+    const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+    c.classList.add("tilting");
+    c.style.transform = `perspective(900px) rotateX(${-py * 7}deg) rotateY(${px * 9}deg) translateY(-4px)`;
+  });
+}
+
+/* ---------- app wall ---------- */
+(() => {
+  const plane = $("#wallPlane"), stage = $("#wallStage"), sec = $("#wall");
+  // one list per project, then interleave so neighbouring tiles come from different apps
+  const lists = PROJECTS.map(p => [...(p.wide ? [p.wide] : []), ...p.shots].map(src => ({ p, src }))).filter(l => l.length);
+  const seq = []; for (let k = 0; lists.some(l => l[k]); k++) lists.forEach(l => l[k] && seq.push(l[k]));
+  const ROWS = 3, rows = Array.from({ length: ROWS }, () => []);
+  seq.forEach((t, i) => rows[i % ROWS].push(t));
+  rows.forEach((items, r) => {
+    const row = document.createElement("div");
+    row.className = "wall-row" + (r % 2 ? " rev" : "");
+    row.style.setProperty("--dur", (70 + r * 18) + "s");
+    const html = (t, dup) => `<button class="tile" data-open="${t.p.id}" ${dup ? 'tabindex="-1" aria-hidden="true"' : `aria-label="Open ${esc(t.p.name)}"`}>
+        <img src="${t.src}" alt="" loading="lazy" draggable="false" onerror="this.closest('.tile').remove()">
+        <span class="lbl">${t.p.icon ? `<img src="${t.p.icon}" alt="" onerror="this.remove()">` : ""}${esc(t.p.name)}</span></button>`;
+    row.innerHTML = items.map(t => html(t, false)).join("") + items.map(t => html(t, true)).join("");  // doubled for a seamless loop
+    plane.appendChild(row);
+  });
+  plane.addEventListener("click", e => { const t = e.target.closest(".tile"); if (t) openModal(t.dataset.open); });
+
+  // live counts in the intro
+  const apps = PROJECTS.filter(p => p.live && (p.appStore || p.playStore)).length;
+  const sites = PROJECTS.filter(p => p.live && !p.appStore && !p.playStore).length;
+  $("#wallIntro").textContent = `Screens from ${apps} apps that are live in the App Store and Google Play, and ${sites} live websites. Tap any screen to open the project.`;
+
+  // the wall flattens and comes closer as you scroll into it
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const onScroll = () => {
+      const r = stage.getBoundingClientRect();
+      const q = Math.max(0, Math.min(1, 1 - (r.top + r.height / 2 - innerHeight / 2) / innerHeight));
+      plane.style.setProperty("--wx", (26 - q * 16) + "deg");
+      plane.style.setProperty("--wz", (-8 + q * 5) + "deg");
+      plane.style.setProperty("--ws", (1.16 - q * .1).toFixed(3));
+    };
+    addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  }
+})();
+
+/* ---------- liquid-glass highlight follows the pointer ---------- */
+document.addEventListener("pointermove", e => {
+  const el = e.target.closest && e.target.closest(".btn, .chip, .theme-btn, .dn, .xp-projects button");
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  el.style.setProperty("--mx", (e.clientX - r.left) + "px");
+  el.style.setProperty("--my", (e.clientY - r.top) + "px");
+}, { passive: true });
 
 /* ---------- filters + grid ---------- */
 const grid = $("#grid"), filtersEl = $("#filters");
